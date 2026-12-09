@@ -1,5 +1,6 @@
 import {
   boolean,
+  check,
   date,
   index,
   numeric,
@@ -247,6 +248,44 @@ birthDate: date('birth_date').notNull(),
 ]);
 
 
+
+export const labResultStatusEnum = pgEnum('lab_result_status', [
+  'uploading',
+  'draft',
+  'published',
+  'revoked',
+]);
+
+export const labResults = pgTable(
+  'lab_results',
+  {
+    id: uuid('id').primaryKey(),
+    branchId: uuid('branch_id').notNull().references(() => branches.id, { onDelete: 'restrict' }),
+    patientId: uuid('patient_id').references(() => users.id, { onDelete: 'restrict' }),
+    appointmentId: uuid('appointment_id').references(() => appointments.id, { onDelete: 'set null' }),
+    title: varchar('title', { length: 160 }).notNull(),
+    externalFolio: varchar('external_folio', { length: 80 }).notNull(),
+    resultDate: date('result_date').notNull(),
+    sizeBytes: integer('size_bytes').notNull(),
+    uploadFingerprint: varchar('upload_fingerprint', { length: 64 }).notNull(),
+    status: labResultStatusEnum('status').default('uploading').notNull(),
+    version: integer('version').default(1).notNull(),
+    uploadedBy: uuid('uploaded_by').references(() => users.id, { onDelete: 'set null' }),
+    publishedBy: uuid('published_by').references(() => users.id, { onDelete: 'set null' }),
+    revokedBy: uuid('revoked_by').references(() => users.id, { onDelete: 'set null' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+    publishedAt: timestamp('published_at', { withTimezone: true }),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+    revocationReason: varchar('revocation_reason', { length: 300 }),
+  },
+  (table) => [
+    index('lab_results_branch_created_idx').on(table.branchId, table.createdAt, table.id),
+    index('lab_results_patient_published_idx').on(table.patientId, table.publishedAt, table.id)
+      .where(sql`${table.status} = 'published'`),
+    check('lab_results_published_patient_check', sql`${table.status} <> 'published' OR ${table.patientId} IS NOT NULL`),
+  ],
+);
 
 export const appointmentServices = pgTable(
   'appointment_services',

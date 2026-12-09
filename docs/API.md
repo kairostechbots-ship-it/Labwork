@@ -68,6 +68,10 @@ Para una cita `home`, `address` es obligatorio. Para una cita `branch`, `branchI
 El `PATCH` de una cita acepta `{ "status": "confirmed", "note": "Confirmada por teléfono" }` y registra el historial.
 Al confirmar o cancelar también sincroniza el evento de Google Calendar. La guía completa está en [`GOOGLE_CALENDAR.md`](./GOOGLE_CALENDAR.md).
 
+## Resultados de laboratorio
+
+La [guía de la API de resultados](./RESULTS_API.md) cubre la carga de PDF, la búsqueda del paciente, la publicación, la revocación y la descarga privada.
+
 ## Puesta en marcha
 
 1. Agrega `AUTH_SECRET` en `.env.local` y Vercel. Genéralo con `npx auth secret`.

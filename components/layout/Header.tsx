@@ -11,6 +11,7 @@ import {
   CalendarDays,
   ChevronDown,
   Globe2,
+  LayoutDashboard,
   LogOut,
   Menu,
   UserRound,
@@ -45,6 +46,16 @@ export default function Header() {
   const isPatient =
     status === 'authenticated' &&
     session?.user?.role === 'patient';
+
+  const isAdmin =
+    status === 'authenticated' &&
+    session?.user?.role === 'admin';
+
+  const accountHref = isAdmin ? '/admin' : '/mi-cuenta';
+  const accountLabel = isAdmin
+    ? locale === 'es' ? 'Administración' : 'Admin panel'
+    : t('account');
+  const AccountIcon = isAdmin ? LayoutDashboard : UserRound;
 
   const isAccountPage = pathname.startsWith('/mi-cuenta');
 
@@ -205,10 +216,7 @@ export default function Header() {
 
           {/* NAVEGACIÓN ESCRITORIO */}
           <nav
-            className="
-              hidden items-center gap-0.5
-              lg:flex xl:gap-1
-            "
+            className={`hidden items-center gap-0.5 xl:gap-1 ${isAdmin ? 'xl:flex' : 'lg:flex'}`}
             aria-label={
               locale === 'es'
                 ? 'Navegación principal'
@@ -257,10 +265,7 @@ export default function Header() {
 
           {/* ACCIONES ESCRITORIO */}
           <div
-            className="
-              hidden shrink-0 items-center gap-1.5
-              lg:flex xl:gap-2
-            "
+            className={`hidden shrink-0 items-center gap-1.5 xl:gap-2 ${isAdmin ? 'xl:flex' : 'lg:flex'}`}
           >
 
             {/* AGENDAR CITA */}
@@ -288,8 +293,8 @@ export default function Header() {
               </Link>
             )}
 
-            {/* CUENTA DE PACIENTE */}
-            {isPatient ? (
+            {/* CUENTA DE USUARIO */}
+            {isPatient || isAdmin ? (
               <div
                 className="relative"
                 ref={accountRef}
@@ -311,9 +316,9 @@ export default function Header() {
                     xl:text-sm
                   "
                 >
-                  <UserRound size={18} />
+                  <AccountIcon size={18} />
 
-                  {t('account')}
+                  {accountLabel}
 
                   <ChevronDown
                     size={15}
@@ -335,7 +340,7 @@ export default function Header() {
                     "
                   >
                     <Link
-                      href="/mi-cuenta"
+                      href={accountHref}
                       role="menuitem"
                       onClick={() =>
                         setIsAccountOpen(false)
@@ -347,11 +352,15 @@ export default function Header() {
                         hover:bg-slate-50
                       "
                     >
-                      <UserRound size={17} />
+                      <AccountIcon size={17} />
 
-                      {locale === 'es'
-                        ? 'Ir a mi cuenta'
-                        : 'Go to my account'}
+                      {isAdmin
+                        ? locale === 'es'
+                          ? 'Panel administrativo'
+                          : 'Admin dashboard'
+                        : locale === 'es'
+                          ? 'Ir a mi cuenta'
+                          : 'Go to my account'}
                     </Link>
 
                     <div className="my-1 border-t border-slate-100" />
@@ -402,10 +411,7 @@ export default function Header() {
 
           {/* CONTROLES MÓVILES */}
           <div
-            className="
-              flex items-center gap-1.5
-              lg:hidden
-            "
+            className={`flex items-center gap-1.5 ${isAdmin ? 'xl:hidden' : 'lg:hidden'}`}
           >
             {renderLanguageSelector()}
 
@@ -448,11 +454,7 @@ export default function Header() {
       {isMenuOpen && (
         <div
           id="mobile-menu"
-          className="
-            border-t border-white/10
-            bg-primary-900 shadow-xl
-            lg:hidden
-          "
+          className={`border-t border-white/10 bg-primary-900 shadow-xl ${isAdmin ? 'xl:hidden' : 'lg:hidden'}`}
         >
           <div className="mx-auto max-w-7xl px-4 pb-6 pt-3 sm:px-6">
 
@@ -525,10 +527,10 @@ export default function Header() {
             )}
 
             {/* CUENTA MÓVIL */}
-            {isPatient ? (
+            {isPatient || isAdmin ? (
               <div className="mt-4 space-y-2 border-t border-white/10 pt-4">
                 <Link
-                  href="/mi-cuenta"
+                  href={accountHref}
                   onClick={() =>
                     setIsMenuOpen(false)
                   }
@@ -539,8 +541,8 @@ export default function Header() {
                     hover:bg-white/10
                   "
                 >
-                  <UserRound size={18} />
-                  {t('account')}
+                  <AccountIcon size={18} />
+                  {accountLabel}
                 </Link>
 
                 <button

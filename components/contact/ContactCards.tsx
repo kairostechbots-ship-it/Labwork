@@ -138,7 +138,7 @@ export default async function ContactCards() {
           =================================================== */}
 
           <a
-            href="mailto:recepcionlabwork17@gmail.com"
+            href="mailto:contacto@labworkanalisisclinicos.com"
             className="
               group
               relative
@@ -196,7 +196,8 @@ export default async function ContactCards() {
               </p>
 
               <p className="mt-3 break-all text-sm font-bold text-primary-950">
-                recepcionlabwork17@gmail.com
+                contacto@labworkanalisisclinicos.com
+
               </p>
 
               <div

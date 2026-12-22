@@ -185,4 +185,70 @@ export async function deleteGoogleCalendarEvent(accessToken: string, calendarId:
     if (error instanceof GoogleCalendarApiError && (error.status === 404 || error.status === 410)) return;
     throw error;
   }
+
+}
+
+export type GoogleCalendarListedEvent = {
+  id: string;
+  summary?: string;
+  description?: string;
+  location?: string;
+  htmlLink?: string;
+  status?: string;
+  start?: {
+    dateTime?: string;
+    date?: string;
+    timeZone?: string;
+  };
+  end?: {
+    dateTime?: string;
+    date?: string;
+    timeZone?: string;
+  };
+  extendedProperties?: {
+    private?: Record<string, string>;
+  };
+};
+
+export async function listGoogleCalendarEvents(
+  accessToken: string,
+  calendarId: string,
+  timeMin: string,
+  timeMax: string,
+) {
+  const events: GoogleCalendarListedEvent[] = [];
+  let pageToken: string | undefined;
+
+  do {
+    const url = new URL(
+      `${GOOGLE_CALENDAR_API_URL}/calendars/${encodeURIComponent(calendarId)}/events`,
+    );
+
+    url.searchParams.set('timeMin', timeMin);
+    url.searchParams.set('timeMax', timeMax);
+    url.searchParams.set('singleEvents', 'true');
+    url.searchParams.set('orderBy', 'startTime');
+    url.searchParams.set('showDeleted', 'false');
+    url.searchParams.set('maxResults', '250');
+    url.searchParams.set('timeZone', 'America/Mexico_City');
+
+    if (pageToken) {
+      url.searchParams.set('pageToken', pageToken);
+    }
+
+    const result = await googleRequest<{
+      items?: GoogleCalendarListedEvent[];
+      nextPageToken?: string;
+    }>(url.toString(), {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+      cache: 'no-store',
+    });
+
+    events.push(...(result.items ?? []));
+    pageToken = result.nextPageToken;
+  } while (pageToken);
+
+  return events;
 }

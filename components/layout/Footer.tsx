@@ -250,7 +250,7 @@ export default async function Footer() {
               {/* CORREO */}
 
               <a
-                href="mailto:recepcionlabwork17@gmail.com"
+                href="mailto:contacto@labworkanalisisclinicos.com"
                 className="group flex items-center gap-4"
               >
                 <div
@@ -284,7 +284,8 @@ export default async function Footer() {
                       text-white/40
                     "
                   >
-                    recepcionlabwork17@gmail.com
+                   contacto@labworkanalisisclinicos.com
+
                   </p>
                 </div>
 

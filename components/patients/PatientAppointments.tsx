@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import PatientResults from './PatientResults';
 import { useLocale, useTranslations } from 'next-intl';
 import {
   ArrowRight, CalendarDays, CalendarPlus, ChevronDown, ChevronUp,
-  ClipboardList, Clock3, ExternalLink, FileText, House, Mail, MapPin,
+  ClipboardList, Clock3, FileText, House, Mail, MapPin,
   Navigation, Phone, Printer, RefreshCw, Stethoscope, UserRound,
 } from 'lucide-react';
 
@@ -28,9 +29,6 @@ const statusStyles: Record<AppointmentStatus, string> = {
   cancelled: 'bg-red-50 text-red-700 ring-red-200',
   completed: 'bg-green-50 text-green-800 ring-green-200',
 };
-const RESULTS_URL = process.env.NEXT_PUBLIC_LABWORK_RESULTS_URL?.trim() ?? '';
-const validResultsUrl = /^https:\/\/[^\s]+$/i.test(RESULTS_URL) ? RESULTS_URL : null;
-
 function formatDate(date: string, locale: string) {
   const [year, month, day] = date.slice(0, 10).split('-').map(Number);
   if (!year || !month || !day) return date;
@@ -306,16 +304,8 @@ export function PatientAppointments() {
         )}
 
         {tab === 'results' && (
-          <div role="tabpanel" className="max-w-3xl rounded-[24px] border border-slate-200 bg-white p-6 sm:p-8">
-            <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef4fb] text-[#0b376d]"><FileText size={26} /></div>
-            <h2 className="text-xl font-semibold text-[#0b376d]">{t('viewResults')}</h2>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600">{t('resultsDescription')}</p>
-            {validResultsUrl ? (
-              <a href={validResultsUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#0b376d] px-5 py-3 text-sm font-semibold text-white hover:bg-[#124987]">{t('goToResultsPortal')} <ExternalLink size={17} /></a>
-            ) : (
-              <div className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-slate-100 px-5 py-3 text-sm font-semibold text-slate-500"><ExternalLink size={17} /> {t('resultsLinkComingSoon')}</div>
-            )}
-            <p className="mt-4 text-xs text-slate-500">{t('resultsExternalNotice')}</p>
+          <div role="tabpanel">
+            <PatientResults />
           </div>
         )}
 

@@ -10,16 +10,22 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 
-import { RegisterForm } from './RegisterForm';
+import {
+  RegisterForm,
+  type RegistrationResult,
+} from './RegisterForm';
+
 import { RegisterSuccess } from './RegisterSuccess';
 
 export function RegisterView() {
   const t = useTranslations('RegisterView');
 
-  const [registered, setRegistered] = useState(false);
+  const [registration, setRegistration] =
+    useState<RegistrationResult | null>(null);
 
   return (
     <div className="min-h-[calc(100vh-90px)] bg-[#f7f9fc] px-4 py-10 sm:py-14">
+
       <div className="mx-auto max-w-[520px]">
 
         {/* VOLVER AL INICIO */}
@@ -32,13 +38,17 @@ export function RegisterView() {
           {t('backToHome')}
         </Link>
 
-        {registered ? (
-          <RegisterSuccess />
+        {registration ? (
+          <RegisterSuccess
+            email={registration.email}
+            emailSent={registration.emailSent}
+          />
         ) : (
           <>
             {/* ENCABEZADO */}
 
             <div className="mb-7 text-center">
+
               <span className="inline-flex rounded-full bg-[#eaf5e3] px-4 py-1.5 text-xs font-semibold text-[#376b20]">
                 {t('badge')}
               </span>
@@ -50,18 +60,21 @@ export function RegisterView() {
               <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-slate-500">
                 {t('description')}
               </p>
+
             </div>
 
             {/* FORMULARIO */}
 
             <div className="rounded-[24px] border border-slate-200/80 bg-white p-6 shadow-[0_12px_45px_rgba(15,45,80,0.05)] sm:p-8">
+
               <RegisterForm
-                onSuccess={() => setRegistered(true)}
+                onSuccess={setRegistration}
               />
 
-              {/* ENLACE A INICIO DE SESIÓN */}
+              {/* INICIO DE SESIÓN */}
 
               <div className="mt-7 border-t border-slate-100 pt-6 text-center">
+
                 <p className="text-sm text-slate-600">
                   {t('alreadyHaveAccount')}{' '}
 
@@ -71,25 +84,30 @@ export function RegisterView() {
                   >
                     {t('signIn')}
                   </Link>
+
                 </p>
+
               </div>
+
             </div>
 
             {/* AVISO DE PRIVACIDAD */}
 
             <div className="mt-6 flex items-start justify-center gap-2 text-center text-xs leading-5 text-slate-500">
+
               <ShieldCheck
                 size={16}
                 className="mt-0.5 shrink-0 text-[#5b9d30]"
               />
 
-              <p>
-                {t('privacyNotice')}
-              </p>
+              <p>{t('privacyNotice')}</p>
+
             </div>
           </>
         )}
+
       </div>
+
     </div>
   );
 }

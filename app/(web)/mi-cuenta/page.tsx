@@ -1,10 +1,12 @@
 
 import type { Metadata } from 'next';
-import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
-import { auth } from '@/auth';
+import { requirePageUser } from '@/lib/auth/guard';
+
 import { PatientAppointments } from '@/components/patients/PatientAppointments';
+
+export const dynamic = 'force-dynamic';
 
 /* ============================================================
    METADATOS SEGÚN EL IDIOMA
@@ -28,17 +30,10 @@ export async function generateMetadata(): Promise<Metadata> {
 ============================================================ */
 
 export default async function MiCuentaPage() {
-  const session = await auth();
 
-  // Usuario sin sesión.
-  if (!session?.user) {
-    redirect('/iniciar-sesion');
-  }
+  /* VALIDAR SESIÓN Y PERMISOS */
 
-  // Solo pacientes pueden acceder a esta página.
-  if (session.user.role !== 'patient') {
-    redirect('/admin');
-  }
+  const user = await requirePageUser(['patient']);
 
   const t = await getTranslations('PatientAccount');
 
@@ -56,7 +51,7 @@ export default async function MiCuentaPage() {
 
         <h1 className="mt-3 text-3xl font-semibold text-[#0b376d]">
           {t('greeting', {
-            name: session.user.name || t('defaultName'),
+            name: user.name || t('defaultName'),
           })}
         </h1>
 
@@ -69,6 +64,7 @@ export default async function MiCuentaPage() {
         {/* CITAS DEL PACIENTE */}
 
         <PatientAppointments />
+
       </div>
     </div>
   );

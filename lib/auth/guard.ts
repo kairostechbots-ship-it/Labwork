@@ -1,13 +1,23 @@
 
-import {and, eq } from 'drizzle-orm';
+import 'server-only';
+
+import { and, eq } from 'drizzle-orm';
 import { redirect } from 'next/navigation';
 import type { NextResponse } from 'next/server';
 
 import { auth } from '@/auth';
 import { apiError } from '@/lib/api';
 import { getDb } from '@/lib/db';
-import { users, userRoleEnum, userBranches } from '@/lib/db/schema';
 
+import {
+  users,
+  userRoleEnum,
+  userBranches,
+} from '@/lib/db/schema';
+
+/* ============================================================
+   TIPOS
+============================================================ */
 
 export type UserRole =
   (typeof userRoleEnum.enumValues)[number];
@@ -31,12 +41,34 @@ type AccessResult =
       user?: never;
     };
 
+/* ============================================================
+   OBTENER USUARIO AUTENTICADO
+============================================================ */
+
 async function getCurrentUser(): Promise<CurrentUser | null> {
+
   const session = await auth();
+
+  /* VALIDAR SESIÓN */
 
   if (!session?.user?.id) {
     return null;
   }
+
+  /* VALIDAR VERSIÓN DEL JWT */
+
+  const sessionVersion =
+    session.user.sessionVersion;
+
+  if (
+    typeof sessionVersion !== 'number' ||
+    !Number.isSafeInteger(sessionVersion) ||
+    sessionVersion < 1
+  ) {
+    return null;
+  }
+
+  /* CONSULTAR ESTADO ACTUAL EN NEON */
 
   const [user] = await getDb()
     .select({
@@ -46,22 +78,67 @@ async function getCurrentUser(): Promise<CurrentUser | null> {
       role: users.role,
       isActive: users.isActive,
       birthDate: users.birthDate,
+
+      sessionVersion:
+        users.sessionVersion,
+
+      pendingEmailVerification:
+        users.pendingEmailVerification,
     })
     .from(users)
-    .where(eq(users.id, session.user.id))
+    .where(
+      eq(users.id, session.user.id),
+    )
     .limit(1);
 
-  return user ?? null;
+  /* VALIDAR EXISTENCIA */
+
+  if (!user) {
+    return null;
+  }
+
+  /* VALIDAR VERSIÓN DE SESIÓN */
+
+  if (
+    user.sessionVersion !== sessionVersion
+  ) {
+    return null;
+  }
+
+  /* VALIDAR VERIFICACIÓN PENDIENTE */
+
+  if (user.pendingEmailVerification) {
+    return null;
+  }
+
+  /* DEVOLVER USUARIO */
+
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    isActive: user.isActive,
+    birthDate: user.birthDate,
+  };
 }
+
+/* ============================================================
+   PROTEGER ENDPOINTS
+============================================================ */
 
 export async function requireUser(
   allowedRoles?: UserRole[],
 ): Promise<AccessResult> {
+
   const user = await getCurrentUser();
 
   if (!user) {
     return {
-      response: apiError('No autenticado.', 401),
+      response: apiError(
+        'No autenticado.',
+        401,
+      ),
     };
   }
 
@@ -73,6 +150,8 @@ export async function requireUser(
       ),
     };
   }
+
+  /* VALIDAR PERMISOS */
 
   if (
     allowedRoles &&
@@ -89,14 +168,21 @@ export async function requireUser(
   return { user };
 }
 
+/* ============================================================
+   PROTEGER PÁGINAS
+============================================================ */
+
 export async function requirePageUser(
   allowedRoles?: UserRole[],
 ): Promise<CurrentUser> {
+
   const user = await getCurrentUser();
 
   if (!user?.isActive) {
     redirect('/iniciar-sesion');
   }
+
+  /* VALIDAR PERMISOS */
 
   if (
     allowedRoles &&
@@ -112,9 +198,14 @@ export async function requirePageUser(
   return user;
 }
 
+/* ============================================================
+   VALIDAR ACCESO A SUCURSALES
+============================================================ */
+
 export async function requireAppointmentBranchAccess(
   branchId: string,
 ): Promise<AccessResult> {
+
   const access = await requireUser([
     'admin',
     'receptionist',
@@ -126,14 +217,14 @@ export async function requireAppointmentBranchAccess(
 
   const user = access.user;
 
-  // El administrador general puede acceder
-  // a todas las sucursales.
+  /* ADMINISTRADOR GENERAL */
+
   if (user.role === 'admin') {
     return { user };
   }
 
-  // El recepcionista necesita una asignación
-  // explícita a la sucursal solicitada.
+  /* VALIDAR ASIGNACIÓN DEL RECEPCIONISTA */
+
   const [assignment] = await getDb()
     .select({
       userId: userBranches.userId,

@@ -735,13 +735,16 @@
     "send": "Enviar mensaje",
     "sending": "Enviando mensaje...",
     "success": "¡Tu mensaje fue enviado correctamente! Nos pondremos en contacto contigo.",
+    "privacyNotice": "Por tu privacidad, evita compartir resultados de estudios, diagnósticos u otra información médica confidencial en este formulario.",
     "errors": {
       "name": "Ingresa tu nombre completo.",
       "contact": "Ingresa un correo electrónico o teléfono válido.",
       "subject": "Selecciona un motivo de contacto.",
       "message": "Tu mensaje debe contener al menos 10 caracteres.",
       "sendFailed": "No fue posible enviar el mensaje. Inténtalo nuevamente.",
-      "unexpected": "Ocurrió un error al enviar tu mensaje."
+      "unexpected": "Ocurrió un error al enviar tu mensaje.",
+      "rateLimit": "Has realizado demasiadas solicitudes. Por favor, espera unos minutos antes de intentarlo nuevamente.",
+"invalidData": "Revisa los datos del formulario e inténtalo nuevamente."
     }
   },
   "ContactQuickHelp": {

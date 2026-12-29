@@ -735,13 +735,16 @@
     "send": "Send Message",
     "sending": "Sending message...",
     "success": "Your message was sent successfully! We'll get in touch with you.",
+    "privacyNotice": "For your privacy, please avoid sharing test results, diagnoses, or other confidential medical information through this form.",
     "errors": {
       "name": "Please enter your full name.",
       "contact": "Enter a valid email address or phone number.",
       "subject": "Please select a reason for contacting us.",
       "message": "Your message must be at least 10 characters long.",
       "sendFailed": "We couldn't send your message. Please try again.",
-      "unexpected": "An error occurred while sending your message."
+      "unexpected": "An error occurred while sending your message.",
+      "rateLimit": "You have submitted too many requests. Please wait a few minutes before trying again.",
+"invalidData": "Please review the information provided and try again."
     }
   },
   "ContactQuickHelp": {

@@ -23,16 +23,20 @@ type SendEmailOptions = {
   to: string;
   subject: string;
   react: ReactElement;
+  replyTo?: string;
 };
 
 export async function sendEmail({
   to,
   subject,
   react,
+  replyTo,
 }: SendEmailOptions) {
   const fromEmail = process.env.RESEND_FROM_EMAIL;
   const fromName = process.env.RESEND_FROM_NAME || 'LabWork';
-  const replyTo = process.env.RESEND_REPLY_TO;
+
+  const finalReplyTo =
+    replyTo || process.env.RESEND_REPLY_TO;
 
   if (!fromEmail) {
     throw new Error('RESEND_FROM_EMAIL no está configurada.');
@@ -45,7 +49,7 @@ export async function sendEmail({
     to,
     subject,
     react,
-    ...(replyTo ? { replyTo } : {}),
+    ...(finalReplyTo ? { replyTo: finalReplyTo } : {}),
   });
 
   if (error || !data) {

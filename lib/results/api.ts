@@ -2,12 +2,12 @@ import { and, eq, inArray, sql } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { apiError } from '@/lib/api';
-import { requireAppointmentBranchAccess, type UserRole } from '@/lib/auth/guard';
+import { requireUser, requireAppointmentBranchAccess, type UserRole } from '@/lib/auth/guard';
 import { getDb } from '@/lib/db';
 import { appointments, branches, labResultStatusEnum, labResults, userBranches, users } from '@/lib/db/schema';
 import { ResultStorageError, resultStorage } from './storage';
 
-export const resultStaffRoles: UserRole[] = ['admin', 'receptionist'];
+export const resultStaffRoles: UserRole[] = ['admin'];
 export const resultId = z.uuid().transform((value) => value.toLowerCase());
 const statusSchema = z.enum(labResultStatusEnum.enumValues);
 export const paginationSchema = z.object({
@@ -84,14 +84,38 @@ export const resultPatientFields = {
   isActive: users.isActive,
 };
 
-export async function requireResultBranchAccess(branchId: string) {
-  const access = await requireAppointmentBranchAccess(branchId);
-  if (access.response) return access;
-  if (access.user.role === 'admin') {
-    const [branch] = await getDb().select({ id: branches.id }).from(branches).where(eq(branches.id, branchId)).limit(1);
-    if (!branch) throw new ResultApiError('Sucursal no encontrada.', 404);
+export async function requireResultBranchAccess(
+  branchId: string,
+) {
+  const access = await requireUser(resultStaffRoles);
+
+  if (access.response) {
+    return access;
   }
-  return access;
+
+  const branchAccess =
+    await requireAppointmentBranchAccess(branchId);
+
+  if (branchAccess.response) {
+    return branchAccess;
+  }
+
+  const [branch] = await getDb()
+    .select({
+      id: branches.id,
+    })
+    .from(branches)
+    .where(eq(branches.id, branchId))
+    .limit(1);
+
+  if (!branch) {
+    throw new ResultApiError(
+      'Sucursal no encontrada.',
+      404,
+    );
+  }
+
+  return branchAccess;
 }
 
 export function staffBranchScope(

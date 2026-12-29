@@ -6,3 +6,10 @@ coverage/
 *.tsbuildinfo
 .env*
 !.env.example
+
+# Cloudflare
+.open-next/
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example

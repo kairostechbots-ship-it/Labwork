@@ -127,7 +127,7 @@ export default async function ContactQuickHelp() {
           {/* Correo */}
 
           <a
-            href="mailto:recepcionlabwork17@gmail.com"
+            href="mailto:contacto@labworkanalisisclinicos.com"
             className="
               group
               flex
@@ -164,7 +164,8 @@ export default async function ContactQuickHelp() {
               </p>
 
               <p className="mt-0.5 truncate text-[11px] text-primary-100/65">
-                recepcionlabwork17@gmail.com
+                contacto@labworkanalisisclinicos.com
+
               </p>
             </div>
 

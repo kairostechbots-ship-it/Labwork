@@ -37,8 +37,13 @@ const initialForm: RegisterFormData = {
   confirmPassword: '',
 };
 
+export interface RegistrationResult {
+  email: string;
+  emailSent: boolean;
+}
+
 interface RegisterFormProps {
-  onSuccess: () => void;
+  onSuccess: (result: RegistrationResult) => void;
 }
 
 const inputClass =
@@ -171,7 +176,10 @@ export function RegisterForm({ onSuccess }: RegisterFormProps) {
         return;
       }
 
-      onSuccess();
+   onSuccess({
+  email: form.email.trim().toLowerCase(),
+  emailSent: result.emailSent === true,
+});
     } catch (error) {
       console.error('Patient registration error:', error);
 

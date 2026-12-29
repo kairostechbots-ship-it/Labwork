@@ -1,6 +1,11 @@
 import createNextIntlPlugin from 'next-intl/plugin';
 import type { NextConfig } from 'next';
+import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
+
+initOpenNextCloudflareForDev();
+
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
 
@@ -27,15 +32,12 @@ const nextConfig: NextConfig = {
 
   transpilePackages: ['motion'],
 
-  // Evita empaquetar estas dependencias de WebSocket
-  // dentro del bundle del servidor de Next.js.
   serverExternalPackages: [
     '@neondatabase/serverless',
     'ws',
   ],
 
   webpack: (config, { dev }) => {
-    // Mantener la configuración existente de AI Studio.
     if (dev && process.env.DISABLE_HMR === 'true') {
       config.watchOptions = {
         ignored: /.*/,
@@ -45,4 +47,5 @@ const nextConfig: NextConfig = {
     return config;
   },
 };
+
 export default withNextIntl(nextConfig);

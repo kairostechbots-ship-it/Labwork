@@ -42,20 +42,185 @@ export const users = pgTable(
   'users',
   {
     id: uuid('id').defaultRandom().primaryKey(),
-    name: varchar('name', { length: 160 }).notNull(),
-    email: varchar('email', { length: 254 }).notNull(),
+
+    name: varchar('name', {
+      length: 160,
+    }).notNull(),
+
+    email: varchar('email', {
+      length: 254,
+    }).notNull(),
+
     passwordHash: text('password_hash').notNull(),
-    role: userRoleEnum('role').default('receptionist').notNull(),
-    isActive: boolean('is_active').default(true).notNull(),
+
+    role: userRoleEnum('role')
+      .default('receptionist')
+      .notNull(),
+
+    isActive: boolean('is_active')
+      .default(true)
+      .notNull(),
+
     birthDate: date('birth_date'),
 
-emailVerifiedAt: timestamp('email_verified_at', {
-  withTimezone: true,
-}),
-    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
-    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+    emailVerifiedAt: timestamp('email_verified_at', {
+      withTimezone: true,
+    }),
+
+    pendingEmailVerification: boolean(
+      'pending_email_verification',
+    )
+      .default(false)
+      .notNull(),
+
+    sessionVersion: integer('session_version')
+      .default(1)
+      .notNull(),
+
+    createdAt: timestamp('created_at', {
+      withTimezone: true,
+    })
+      .defaultNow()
+      .notNull(),
+
+    updatedAt: timestamp('updated_at', {
+      withTimezone: true,
+    })
+      .defaultNow()
+      .notNull(),
   },
-  (table) => [uniqueIndex('users_email_unique').on(table.email)],
+  (table) => [
+    uniqueIndex('users_email_unique').on(table.email),
+  ],
+);
+
+export const emailVerificationTokens = pgTable(
+  'email_verification_tokens',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, {
+        onDelete: 'cascade',
+      }),
+
+    email: varchar('email', {
+      length: 254,
+    }).notNull(),
+
+    tokenHash: varchar('token_hash', {
+      length: 64,
+    }).notNull(),
+
+    expiresAt: timestamp('expires_at', {
+      withTimezone: true,
+    }).notNull(),
+
+    usedAt: timestamp('used_at', {
+      withTimezone: true,
+    }),
+
+    createdAt: timestamp('created_at', {
+      withTimezone: true,
+    })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    uniqueIndex('email_verification_token_hash_unique')
+      .on(table.tokenHash),
+
+    index('email_verification_user_id_idx')
+      .on(table.userId),
+
+    index('email_verification_expires_at_idx')
+      .on(table.expiresAt),
+  ],
+);
+
+export const passwordResetTokens = pgTable(
+  'password_reset_tokens',
+  {
+    id: uuid('id')
+      .defaultRandom()
+      .primaryKey(),
+
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, {
+        onDelete: 'cascade',
+      }),
+
+    email: varchar('email', {
+      length: 254,
+    }).notNull(),
+
+    tokenHash: varchar('token_hash', {
+      length: 64,
+    }).notNull(),
+
+    sessionVersion: integer('session_version')
+      .notNull(),
+
+    expiresAt: timestamp('expires_at', {
+      withTimezone: true,
+    }).notNull(),
+
+    usedAt: timestamp('used_at', {
+      withTimezone: true,
+    }),
+
+    createdAt: timestamp('created_at', {
+      withTimezone: true,
+    })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    uniqueIndex('password_reset_token_hash_unique')
+      .on(table.tokenHash),
+
+    index('password_reset_user_id_idx')
+      .on(table.userId),
+
+    index('password_reset_expires_at_idx')
+      .on(table.expiresAt),
+  ],
+);
+
+
+export const authRateLimits = pgTable(
+  'auth_rate_limits',
+  {
+    key: varchar('key', {
+      length: 160,
+    }).primaryKey(),
+
+    attempts: integer('attempts')
+      .default(0)
+      .notNull(),
+
+    windowStartedAt: timestamp('window_started_at', {
+      withTimezone: true,
+    })
+      .defaultNow()
+      .notNull(),
+
+    lastAttemptAt: timestamp('last_attempt_at', {
+      withTimezone: true,
+    })
+      .defaultNow()
+      .notNull(),
+
+    expiresAt: timestamp('expires_at', {
+      withTimezone: true,
+    }).notNull(),
+  },
+  (table) => [
+    index('auth_rate_limits_expires_at_idx')
+      .on(table.expiresAt),
+  ],
 );
 
 export const branches = pgTable(

@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -22,8 +21,9 @@ import {
   ExternalLink,
   LogOut,
   UserRound,
+    Users,
+    ShieldCheck,
   FileText,
-  Info,
 } from 'lucide-react';
 
 type Props = {
@@ -64,16 +64,25 @@ const navigation = [
     icon: CalendarClock,
   },
   {
+    href: '/admin/pacientes',
+    label: 'Pacientes',
+    icon: Users,
+  },
+  {
     href: '/admin/resultados',
     label: 'Resultados',
     icon: FileText,
-    temporary: true,
   },
   {
     href: '/admin/google-calendar',
     label: 'Google Calendar',
     icon: CalendarSync,
   },
+  {
+  href: '/admin/usuarios',
+  label: 'Usuarios y accesos',
+  icon: ShieldCheck,
+},
 ];
 
 export default function AdminShell({
@@ -85,22 +94,18 @@ export default function AdminShell({
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
-  const [showResultsNotice, setShowResultsNotice] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
-  const resultsUrl =
-  process.env.NEXT_PUBLIC_LABWORK_RESULTS_URL?.trim();
 
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (!mobileOpen && !showResultsNotice) return;
+    if (!mobileOpen) return;
 
     function handleEscape(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         setMobileOpen(false);
-        setShowResultsNotice(false);
       }
     }
 
@@ -109,7 +114,7 @@ export default function AdminShell({
     return () => {
       window.removeEventListener('keydown', handleEscape);
     };
-  }, [mobileOpen, showResultsNotice]);
+  }, [mobileOpen]);
 
   const currentPage =
     navigation.find((item) =>
@@ -118,11 +123,6 @@ export default function AdminShell({
         : pathname === item.href ||
           pathname.startsWith(`${item.href}/`)
     ) ?? navigation[0];
-
-  function openResultsNotice() {
-    setMobileOpen(false);
-    setShowResultsNotice(true);
-  }
 
   async function handleSignOut() {
     setLoggingOut(true);
@@ -193,7 +193,6 @@ export default function AdminShell({
           >
             {navigation.map((item) => {
               const active =
-                !('temporary' in item && item.temporary) &&
                 (item.href === '/admin'
                   ? pathname === '/admin'
                   : pathname === item.href ||
@@ -239,21 +238,6 @@ export default function AdminShell({
                   )}
                 </>
               );
-
-              if ('temporary' in item && item.temporary) {
-                return (
-                  <button
-                    key={item.href}
-                    type="button"
-                    onClick={openResultsNotice}
-                    className={itemClass}
-                    title={compact ? item.label : undefined}
-                    aria-label={item.label}
-                  >
-                    {itemContent}
-                  </button>
-                );
-              }
 
               return (
                 <Link
@@ -455,104 +439,6 @@ export default function AdminShell({
           {children}
         </main>
       </div>
-
-      {/* AVISO DE RESULTADOS */}
-      {showResultsNotice && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-primary-950/60 p-4 backdrop-blur-[3px]"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              setShowResultsNotice(false);
-            }
-          }}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="results-notice-title"
-            className="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl"
-          >
-            <div className="flex items-start justify-between border-b border-primary-100 px-6 py-5">
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 text-primary-900">
-                  <FileText className="h-6 w-6" />
-                </div>
-
-                <div>
-                  <h2
-                    id="results-notice-title"
-                    className="font-display text-lg font-bold text-primary-950"
-                  >
-                    Consulta de resultados
-                  </h2>
-
-                  <p className="text-xs text-primary-400">
-                    Sistema externo de LabWork
-                  </p>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setShowResultsNotice(false)}
-                aria-label="Cerrar aviso"
-                className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-           
-<div className="px-6 py-6">
-  <div className="flex items-start gap-3 rounded-xl border border-primary-100 bg-primary-50/60 p-4">
-    <Info className="mt-0.5 h-5 w-5 shrink-0 text-primary-600" />
-
-    <div>
-      <p className="text-sm font-bold text-primary-900">
-        {resultsUrl
-          ? "Consulta de resultados disponible"
-          : "Enlace próximamente disponible"}
-      </p>
-
-      <p className="mt-2 text-sm leading-relaxed text-slate-600">
-        {resultsUrl
-          ? "Accede al sistema externo de LabWork para consultar los resultados de los estudios realizados."
-          : "Los resultados se consultan en el sistema externo del laboratorio. El acceso estará disponible cuando LabWork nos proporcione el enlace correspondiente."}
-      </p>
-    </div>
-  </div>
-
-  <p className="mt-4 text-xs leading-relaxed text-slate-500">
-    Los resultados no se almacenan ni se administran desde
-    este portal.
-  </p>
-</div>
-
-<div className="flex flex-wrap justify-end gap-3 border-t border-primary-100 bg-slate-50 px-6 py-4">
-  <button
-    type="button"
-    onClick={() => setShowResultsNotice(false)}
-    className="rounded-xl border border-slate-200 bg-white px-6 py-2.5 text-sm font-bold text-slate-600 transition hover:bg-slate-100"
-  >
-    {resultsUrl ? "Cerrar" : "Entendido"}
-  </button>
-
-  {resultsUrl && (
-    <a
-      href={resultsUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={() => setShowResultsNotice(false)}
-      className="inline-flex items-center justify-center rounded-xl bg-accent-500 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-accent-600"
-    >
-      Consultar resultados
-    </a>
-  )}
-</div>
-</div>
-</div>
-
-      )}
     </div>
   );
 }

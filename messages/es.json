@@ -117,38 +117,34 @@
     "viewBranch": "Ver sucursal",
     "showOnMap": "Mostrar {name} en el mapa"
   },
-  "LoyaltyCard": {
-    "badge": "Programa de lealtad",
-    "title": "Tu salud merece",
-    "highlight": "beneficios especiales.",
-    "description": "En LabWork queremos reconocer tu compromiso con el cuidado de tu salud. Con nuestra tarjeta de lealtad, cada visita al laboratorio te acerca a nuevos beneficios.",
+  "ElectronicWallet": {
+    "badge": "Monedero electrónico",
+    "title": "Cuida tu salud y",
+    "highlight": "acumula beneficios.",
+    "description": "En LabWork queremos recompensar tu confianza. Con nuestro monedero electrónico, cada orden de estudios es una oportunidad para acumular beneficios.",
     "benefits": {
-      "visits": {
-        "title": "Cada visita cuenta",
-        "description": "Acumula sellos por tus visitas al laboratorio."
+      "orders": {
+        "title": "Cada orden cuenta",
+        "description": "Acumula beneficios de acuerdo con el importe de tus órdenes de estudios."
       },
       "rewards": {
-        "title": "Recibe beneficios",
-        "description": "Al completar tu tarjeta podrás recibir descuentos, regalos o estudios gratuitos, según tu historial."
+        "title": "Aprovecha tus beneficios",
+        "description": "Conoce cómo utilizar tu saldo acumulado directamente con nuestro personal."
       },
-      "expiration": {
-        "title": "Sin fecha de vencimiento",
-        "description": "Tu tarjeta no caduca. Cuando la completes, podrás comenzar una nueva."
+      "information": {
+        "title": "Estamos para orientarte",
+        "description": "Consulta en nuestras sucursales cómo funciona el monedero electrónico y las condiciones del programa."
       }
     },
-    "requestTitle": "¡Solicita tu tarjeta de lealtad en LabWork!",
+    "requestTitle": "¡Pregunta por nuestro monedero electrónico!",
     "findBranch": "Encuentra tu sucursal LabWork",
-    "requestNote": "Pídela directamente en el laboratorio.",
+    "requestNote": "Conoce más directamente en el laboratorio.",
     "card": {
-      "title": "Tarjeta de lealtad",
-      "patientName": "Nombre del paciente",
-      "namePlaceholder": "Tu nombre aquí",
-      "progress": "Cada visita te acerca a tu meta",
-      "goal": "META",
-      "rewardMessage": "¡Completa tu tarjeta y descubre tus beneficios!",
-      "disclaimer": "Los beneficios se determinan de acuerdo con el historial de cada paciente."
-    },
-    "illustrationNote": "Representación ilustrativa de la tarjeta física. Solicítala directamente en el laboratorio."
+      "alt": "Tarjeta oficial del monedero electrónico de LabWork Análisis Clínicos",
+      "title": "Tu salud tiene recompensas",
+      "description": "Descubre una nueva forma de obtener beneficios al realizar tus estudios en LabWork.",
+      "disclaimer": "Beneficios sujetos a las condiciones del programa de monedero electrónico."
+    }
   },
   "FinalCTA": {
     "badge": "Estamos para ayudarte",
@@ -309,7 +305,7 @@
     "continueAppointment": "Continuar con mi cita"
   },
   "AppointmentMetadata": {
-    "title": "Agendar cita | LabWork",
+    "title": "Agendar cita",
     "description": "Agenda tu cita para estudios de laboratorio en una sucursal de LabWork."
   },
   "AppointmentWizard": {
@@ -503,7 +499,7 @@
     "stepCount": "Paso {step} de 4"
   },
   "LoginMetadata": {
-    "title": "Iniciar sesión | LabWork",
+    "title": "Iniciar sesión",
     "description": "Accede a tu cuenta de paciente de LabWork."
   },
   "LoginView": {
@@ -535,7 +531,7 @@
     }
   },
   "RegisterMetadata": {
-    "title": "Crear cuenta | LabWork",
+    "title": "Crear cuenta",
     "description": "Regístrate en el portal de pacientes de LabWork."
   },
   "RegisterView": {
@@ -586,7 +582,7 @@
     "resendVerification": "Reenviar correo de verificación"
   },
   "PatientAccountMetadata": {
-    "title": "Mi cuenta | LabWork",
+    "title": "Mi cuenta",
     "description": "Consulta tus citas y gestiona tus reservas en el portal de pacientes de LabWork."
   },
   "PatientAccount": {
@@ -678,7 +674,7 @@
     }
   },
   "ContactMetadata": {
-    "title": "Contacto | LabWork",
+    "title": "Contacto",
     "description": "Ponte en contacto con LabWork para resolver tus dudas sobre estudios de laboratorio, citas y sucursales."
   },
   "ContactHero": {
@@ -744,7 +740,7 @@
       "sendFailed": "No fue posible enviar el mensaje. Inténtalo nuevamente.",
       "unexpected": "Ocurrió un error al enviar tu mensaje.",
       "rateLimit": "Has realizado demasiadas solicitudes. Por favor, espera unos minutos antes de intentarlo nuevamente.",
-"invalidData": "Revisa los datos del formulario e inténtalo nuevamente."
+      "invalidData": "Revisa los datos del formulario e inténtalo nuevamente."
     }
   },
   "ContactQuickHelp": {
@@ -761,7 +757,7 @@
     "viewAllBranches": "Ver todas las sucursales"
   },
   "AboutMetadata": {
-    "title": "Nosotros | LabWork",
+    "title": "Nosotros",
     "description": "Conoce más sobre LabWork, nuestra historia, misión, visión y valores, y nuestro compromiso con la atención a nuestros pacientes."
   },
   "AboutHero": {
@@ -867,7 +863,7 @@
     }
   },
   "BranchesMetadata": {
-    "title": "Sucursales | LabWork",
+    "title": "Sucursales",
     "description": "Encuentra las sucursales de LabWork en la Ribera de Chapala. Consulta ubicaciones, horarios y datos de contacto."
   },
   "BranchesHero": {
@@ -1010,47 +1006,49 @@
       "unexpectedError": "No fue posible procesar tu solicitud. Intenta nuevamente."
     }
   },
-
-"ResetPassword": {
-  "metadataTitle": "Restablecer contraseña | Lab-Work",
-  "metadataDescription": "Establece una nueva contraseña para acceder al portal de pacientes de Lab-Work.",
-  "badge": "Seguridad de tu cuenta",
-  "title": "Restablece tu contraseña",
-  "description": "Crea una nueva contraseña para recuperar el acceso a tu cuenta.",
-  "pendingTitle": "Crea tu nueva contraseña",
-  "pendingDescription": "Ingresa y confirma tu nueva contraseña para continuar.",
-  "loadingTitle": "Actualizando contraseña",
-  "loadingDescription": "Estamos procesando tu solicitud. Por favor, espera un momento.",
-  "successTitle": "Contraseña actualizada",
-  "successDescription": "Tu contraseña se ha actualizado correctamente. Ya puedes acceder nuevamente a tu cuenta.",
-  "invalidTitle": "Enlace no disponible",
-  "invalidDescription": "Este enlace ha expirado, ya fue utilizado o no es válido. Solicita uno nuevo para continuar.",
-  "errorTitle": "No pudimos confirmar el cambio",
-  "errorDescription": "Intenta nuevamente. Si el cambio ya se realizó, puedes iniciar sesión con tu nueva contraseña.",
-  "passwordLabel": "Nueva contraseña",
-  "passwordPlaceholder": "Ingresa tu nueva contraseña",
-  "passwordHelp": "Utiliza al menos 12 caracteres. Te recomendamos una contraseña larga y única.",
-  "confirmPasswordLabel": "Confirmar contraseña",
-  "confirmPasswordPlaceholder": "Repite tu nueva contraseña",
-  "showPassword": "Mostrar contraseña",
-  "hidePassword": "Ocultar contraseña",
-  "showConfirmPassword": "Mostrar confirmación de contraseña",
-  "hideConfirmPassword": "Ocultar confirmación de contraseña",
-  "sessionNotice": "Por seguridad, tus sesiones anteriores dejarán de ser válidas al actualizar tu contraseña.",
-  "successNotice": "Utiliza tu nueva contraseña para acceder nuevamente a tu cuenta.",
-  "updateButton": "Actualizar contraseña",
-  "updating": "Actualizando contraseña...",
-  "retry": "Intentar nuevamente",
-  "signIn": "Iniciar sesión",
-  "backToLogin": "Volver a iniciar sesión",
-  "requestNewLink": "Solicitar nuevo enlace",
-  "requestNewLinkHelp": "¿Necesitas otro enlace de recuperación?",
-  "securityNotice": "Tu privacidad y la seguridad de tu información son nuestra prioridad.",
-  "errors": {
-    "invalidData": "La contraseña debe contener al menos 12 caracteres y no superar los 72 bytes.",
-    "passwordMismatch": "Las contraseñas no coinciden.",
-    "rateLimited": "Has realizado demasiados intentos. Intenta nuevamente más tarde."
+  "ResetPassword": {
+    "metadataTitle": "Restablecer contraseña | Lab-Work",
+    "metadataDescription": "Establece una nueva contraseña para acceder al portal de pacientes de Lab-Work.",
+    "badge": "Seguridad de tu cuenta",
+    "title": "Restablece tu contraseña",
+    "description": "Crea una nueva contraseña para recuperar el acceso a tu cuenta.",
+    "pendingTitle": "Crea tu nueva contraseña",
+    "pendingDescription": "Ingresa y confirma tu nueva contraseña para continuar.",
+    "loadingTitle": "Actualizando contraseña",
+    "loadingDescription": "Estamos procesando tu solicitud. Por favor, espera un momento.",
+    "successTitle": "Contraseña actualizada",
+    "successDescription": "Tu contraseña se ha actualizado correctamente. Ya puedes acceder nuevamente a tu cuenta.",
+    "invalidTitle": "Enlace no disponible",
+    "invalidDescription": "Este enlace ha expirado, ya fue utilizado o no es válido. Solicita uno nuevo para continuar.",
+    "errorTitle": "No pudimos confirmar el cambio",
+    "errorDescription": "Intenta nuevamente. Si el cambio ya se realizó, puedes iniciar sesión con tu nueva contraseña.",
+    "passwordLabel": "Nueva contraseña",
+    "passwordPlaceholder": "Ingresa tu nueva contraseña",
+    "passwordHelp": "Utiliza al menos 12 caracteres. Te recomendamos una contraseña larga y única.",
+    "confirmPasswordLabel": "Confirmar contraseña",
+    "confirmPasswordPlaceholder": "Repite tu nueva contraseña",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "showConfirmPassword": "Mostrar confirmación de contraseña",
+    "hideConfirmPassword": "Ocultar confirmación de contraseña",
+    "sessionNotice": "Por seguridad, tus sesiones anteriores dejarán de ser válidas al actualizar tu contraseña.",
+    "successNotice": "Utiliza tu nueva contraseña para acceder nuevamente a tu cuenta.",
+    "updateButton": "Actualizar contraseña",
+    "updating": "Actualizando contraseña...",
+    "retry": "Intentar nuevamente",
+    "signIn": "Iniciar sesión",
+    "backToLogin": "Volver a iniciar sesión",
+    "requestNewLink": "Solicitar nuevo enlace",
+    "requestNewLinkHelp": "¿Necesitas otro enlace de recuperación?",
+    "securityNotice": "Tu privacidad y la seguridad de tu información son nuestra prioridad.",
+    "errors": {
+      "invalidData": "La contraseña debe contener al menos 12 caracteres y no superar los 72 bytes.",
+      "passwordMismatch": "Las contraseñas no coinciden.",
+      "rateLimited": "Has realizado demasiados intentos. Intenta nuevamente más tarde."
+    }
+  },
+  "StudiesMetadata": {
+    "title": "Estudios y paquetes de análisis clínicos",
+    "description": "Consulta nuestro catálogo de estudios de laboratorio y paquetes de análisis clínicos. Genera tu cotización y agenda tu cita en LabWork."
   }
-}
-
 }

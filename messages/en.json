@@ -117,38 +117,34 @@
     "viewBranch": "View Location",
     "showOnMap": "Show {name} on the map"
   },
-  "LoyaltyCard": {
-    "badge": "Loyalty Program",
-    "title": "Your health deserves",
-    "highlight": "special rewards.",
-    "description": "At LabWork, we want to recognize your commitment to taking care of your health. With our loyalty card, every laboratory visit brings you closer to new rewards.",
+  "ElectronicWallet": {
+    "badge": "Electronic Wallet",
+    "title": "Take care of your health and",
+    "highlight": "earn rewards.",
+    "description": "At LabWork, we want to reward your trust. With our electronic wallet, every lab test order is an opportunity to earn rewards.",
     "benefits": {
-      "visits": {
-        "title": "Every Visit Counts",
-        "description": "Collect stamps every time you visit our laboratory."
+      "orders": {
+        "title": "Every Order Counts",
+        "description": "Earn rewards based on the total amount of your lab test orders."
       },
       "rewards": {
-        "title": "Enjoy Special Rewards",
-        "description": "Once you complete your card, you may receive discounts, gifts, or free lab tests, depending on your history."
+        "title": "Enjoy Your Rewards",
+        "description": "Ask our staff how to use your accumulated balance."
       },
-      "expiration": {
-        "title": "No Expiration Date",
-        "description": "Your card never expires. Once completed, you can start a new one."
+      "information": {
+        "title": "We're Here to Help",
+        "description": "Visit our locations to learn how the electronic wallet works and its program terms."
       }
     },
-    "requestTitle": "Get Your LabWork Loyalty Card!",
+    "requestTitle": "Ask About Our Electronic Wallet!",
     "findBranch": "Find Your Nearest LabWork Location",
-    "requestNote": "Request your card directly at the laboratory.",
+    "requestNote": "Learn more directly at our laboratory.",
     "card": {
-      "title": "Loyalty Card",
-      "patientName": "Patient Name",
-      "namePlaceholder": "Your Name Here",
-      "progress": "Every visit brings you closer to your goal",
-      "goal": "GOAL",
-      "rewardMessage": "Complete your card and discover your rewards!",
-      "disclaimer": "Rewards are determined based on each patient's history."
-    },
-    "illustrationNote": "Illustrative representation of the physical loyalty card. Request yours directly at the laboratory."
+      "alt": "Official LabWork Clinical Laboratory electronic wallet card",
+      "title": "Your Health Comes with Rewards",
+      "description": "Discover a new way to earn rewards when you get your lab tests at LabWork.",
+      "disclaimer": "Rewards are subject to the electronic wallet program terms and conditions."
+    }
   },
   "FinalCTA": {
     "badge": "We're Here to Help",
@@ -309,7 +305,7 @@
     "continueAppointment": "Continue to Booking"
   },
   "AppointmentMetadata": {
-    "title": "Book an Appointment | LabWork",
+    "title": "Book an Appointment",
     "description": "Book your laboratory tests at a LabWork location."
   },
   "AppointmentWizard": {
@@ -503,7 +499,7 @@
     "stepCount": "Step {step} of 4"
   },
   "LoginMetadata": {
-    "title": "Sign In | LabWork",
+    "title": "Sign In",
     "description": "Sign in to your LabWork patient account."
   },
   "LoginView": {
@@ -535,7 +531,7 @@
     }
   },
   "RegisterMetadata": {
-    "title": "Create an Account | LabWork",
+    "title": "Create an Account",
     "description": "Register for the LabWork patient portal."
   },
   "RegisterView": {
@@ -586,7 +582,7 @@
     "resendVerification": "Resend verification email"
   },
   "PatientAccountMetadata": {
-    "title": "My Account | LabWork",
+    "title": "My Account",
     "description": "View your appointments and manage your bookings in the LabWork patient portal."
   },
   "PatientAccount": {
@@ -678,7 +674,7 @@
     }
   },
   "ContactMetadata": {
-    "title": "Contact Us | LabWork",
+    "title": "Contact Us",
     "description": "Contact LabWork for assistance with laboratory tests, appointments, and locations."
   },
   "ContactHero": {
@@ -744,7 +740,7 @@
       "sendFailed": "We couldn't send your message. Please try again.",
       "unexpected": "An error occurred while sending your message.",
       "rateLimit": "You have submitted too many requests. Please wait a few minutes before trying again.",
-"invalidData": "Please review the information provided and try again."
+      "invalidData": "Please review the information provided and try again."
     }
   },
   "ContactQuickHelp": {
@@ -761,7 +757,7 @@
     "viewAllBranches": "View All Locations"
   },
   "AboutMetadata": {
-    "title": "About Us | LabWork",
+    "title": "About Us",
     "description": "Learn about LabWork, our history, mission, vision, values, and commitment to patient care."
   },
   "AboutHero": {
@@ -867,7 +863,7 @@
     }
   },
   "BranchesMetadata": {
-    "title": "Our Locations | LabWork",
+    "title": "Our Locations",
     "description": "Find LabWork locations throughout the Lake Chapala region. Explore addresses, opening hours, and contact information."
   },
   "BranchesHero": {
@@ -1010,47 +1006,49 @@
       "unexpectedError": "We could not process your request. Please try again."
     }
   },
-
-"ResetPassword": {
-  "metadataTitle": "Reset password | Lab-Work",
-  "metadataDescription": "Set a new password to access the Lab-Work patient portal.",
-  "badge": "Account security",
-  "title": "Reset your password",
-  "description": "Create a new password to regain access to your account.",
-  "pendingTitle": "Create your new password",
-  "pendingDescription": "Enter and confirm your new password to continue.",
-  "loadingTitle": "Updating password",
-  "loadingDescription": "We are processing your request. Please wait a moment.",
-  "successTitle": "Password updated",
-  "successDescription": "Your password has been successfully updated. You can now access your account again.",
-  "invalidTitle": "Link unavailable",
-  "invalidDescription": "This link has expired, has already been used, or is invalid. Request a new link to continue.",
-  "errorTitle": "We could not confirm the change",
-  "errorDescription": "Please try again. If your password has already been updated, you can sign in using your new password.",
-  "passwordLabel": "New password",
-  "passwordPlaceholder": "Enter your new password",
-  "passwordHelp": "Use at least 12 characters. We recommend a long and unique password.",
-  "confirmPasswordLabel": "Confirm password",
-  "confirmPasswordPlaceholder": "Re-enter your new password",
-  "showPassword": "Show password",
-  "hidePassword": "Hide password",
-  "showConfirmPassword": "Show password confirmation",
-  "hideConfirmPassword": "Hide password confirmation",
-  "sessionNotice": "For security reasons, your previous sessions will become invalid when you update your password.",
-  "successNotice": "Use your new password to access your account again.",
-  "updateButton": "Update password",
-  "updating": "Updating password...",
-  "retry": "Try again",
-  "signIn": "Sign in",
-  "backToLogin": "Back to sign in",
-  "requestNewLink": "Request a new link",
-  "requestNewLinkHelp": "Do you need another recovery link?",
-  "securityNotice": "Your privacy and the security of your information are our priority.",
-  "errors": {
-    "invalidData": "Your password must contain at least 12 characters and must not exceed 72 bytes.",
-    "passwordMismatch": "Passwords do not match.",
-    "rateLimited": "You have made too many attempts. Please try again later."
+  "ResetPassword": {
+    "metadataTitle": "Reset password | Lab-Work",
+    "metadataDescription": "Set a new password to access the Lab-Work patient portal.",
+    "badge": "Account security",
+    "title": "Reset your password",
+    "description": "Create a new password to regain access to your account.",
+    "pendingTitle": "Create your new password",
+    "pendingDescription": "Enter and confirm your new password to continue.",
+    "loadingTitle": "Updating password",
+    "loadingDescription": "We are processing your request. Please wait a moment.",
+    "successTitle": "Password updated",
+    "successDescription": "Your password has been successfully updated. You can now access your account again.",
+    "invalidTitle": "Link unavailable",
+    "invalidDescription": "This link has expired, has already been used, or is invalid. Request a new link to continue.",
+    "errorTitle": "We could not confirm the change",
+    "errorDescription": "Please try again. If your password has already been updated, you can sign in using your new password.",
+    "passwordLabel": "New password",
+    "passwordPlaceholder": "Enter your new password",
+    "passwordHelp": "Use at least 12 characters. We recommend a long and unique password.",
+    "confirmPasswordLabel": "Confirm password",
+    "confirmPasswordPlaceholder": "Re-enter your new password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "showConfirmPassword": "Show password confirmation",
+    "hideConfirmPassword": "Hide password confirmation",
+    "sessionNotice": "For security reasons, your previous sessions will become invalid when you update your password.",
+    "successNotice": "Use your new password to access your account again.",
+    "updateButton": "Update password",
+    "updating": "Updating password...",
+    "retry": "Try again",
+    "signIn": "Sign in",
+    "backToLogin": "Back to sign in",
+    "requestNewLink": "Request a new link",
+    "requestNewLinkHelp": "Do you need another recovery link?",
+    "securityNotice": "Your privacy and the security of your information are our priority.",
+    "errors": {
+      "invalidData": "Your password must contain at least 12 characters and must not exceed 72 bytes.",
+      "passwordMismatch": "Passwords do not match.",
+      "rateLimited": "You have made too many attempts. Please try again later."
+    }
+  },
+  "StudiesMetadata": {
+    "title": "Lab Tests and Health Packages",
+    "description": "Explore our catalog of laboratory tests and health packages. Create your quote and book your appointment at LabWork."
   }
-}
-
 }

@@ -1,9 +1,25 @@
+import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
+
 import StudiesCatalog from '@/components/studies/StudiesCatalog';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('StudiesMetadata');
+
+  return {
+    title: t('title'),
+    description: t('description'),
+
+    alternates: {
+      canonical: '/estudios',
+    },
+  };
+}
 
 export default function EstudiosPage() {
   return (
-    <main className="bg-white">
+    <div className="bg-white">
       <StudiesCatalog />
-    </main>
+    </div>
   );
 }

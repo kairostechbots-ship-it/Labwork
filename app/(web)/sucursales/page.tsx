@@ -6,11 +6,14 @@ import BranchesHero from "@/components/branches/BranchesHero";
 import BranchesList from "@/components/branches/BranchesList";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("BranchesMetadata");
+  const t = await getTranslations('BranchesMetadata');
 
   return {
-    title: t("title"),
-    description: t("description"),
+    title: t('title'),
+    description: t('description'),
+    alternates: {
+      canonical: '/sucursales',
+    },
   };
 }
 
